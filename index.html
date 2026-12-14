@@ -373,10 +373,10 @@ footer{background:linear-gradient(110deg,#25264b,#344f8e 55%,#176e73)}
 <div class="business-ribbon"><div class="wrap"><span>MANUFACTURER <i>•</i> WHOLESALER <i>•</i> RETAILER</span><span lang="hi">निर्माता <i>•</i> थोक विक्रेता <i>•</i> खुदरा विक्रेता</span></div></div>
 <header><div class="wrap nav">
 <a class="brand" href="#" aria-label="Bharat Furniture, भारत फर्नीचर"><span class="brand-en">BHARAT FURNITURE</span><span class="brand-hi" lang="hi">भारत फर्नीचर</span><small class="brand-address brand-address-en">BARIYARPUR FOUR LANE CHOWK, SITAMARHI, BIHAR</small><small class="brand-address" lang="hi">बरियारपुर फोर लेन चौक, सीतामढ़ी, बिहार</small></a>
-<nav><a href="#shop">Shop</a><a href="#packages">Offers</a><a href="#cart">My Cart</a><a href="#bulk">Bulk Orders</a><a href="#customer-help">Contact</a><a href="#about">About</a></nav>
+<nav aria-label="Main pages"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#packages">Offers</a><a href="#cart">My Cart</a><a href="#bulk">Bulk Orders</a><a href="#customer-help">Contact</a><a href="#about">About</a></nav>
 <div class="actions"><a class="top-phone" href="tel:+918294013555" aria-label="Call Bharat Furniture">☎ 82940 13555</a><button class="lang-btn" id="langToggle" onclick="toggleLanguage()">हिन्दी</button><button class="secondary" onclick="showSaved()">♡ Saved <span id="savedCount">0</span></button><a class="btn" href="#cart">Cart <span id="cartCount">0</span></a></div>
 </div></header>
-<div class="mobile-dock"><a href="#shop"><b>⌕</b><span>Shop</span></a><a href="#cart"><b>▣</b><span>Cart</span></a><a href="#bulk"><b>▤</b><span>Bulk</span></a><a href="#about"><b>⌂</b><span>About</span></a></div>
+<div class="mobile-dock" aria-label="Page navigation"><a href="#home"><b>⌂</b><span>Home</span></a><a href="#shop"><b>⌕</b><span>Shop</span></a><a href="#packages"><b>✦</b><span>Offers</span></a><a href="#customer-help"><b>☎</b><span>Contact</span></a></div>
 <section class="hero"><div class="wrap hero-grid">
 <div><div class="eyebrow">WELCOME TO SITAMARHI’S FURNITURE DESTINATION</div><h1 class="brand-hero">BHARAT<br><span>FURNITURE</span></h1><div class="hero-brand-hi" lang="hi">भारत फर्नीचर</div><div class="hero-address">BARIYARPUR FOUR LANE CHOWK, SITAMARHI, BIHAR<br><span lang="hi">बरियारपुर फोर लेन चौक, सीतामढ़ी, बिहार</span></div><div class="hero-subtitle">Furniture that makes a house feel like home.</div>
 <p>Explore thoughtfully selected furniture for homes, offices, schools and institutions. Retail, wholesale and custom furniture enquiries welcome.</p>
@@ -609,6 +609,64 @@ async function submitEnquiry(type){
  try{await sendToPrivateWhatsApp({type:bulk?'Bulk quotation':'Seller partnership',...data});status.textContent='Your enquiry has been sent to Bharat Furniture. We will contact you shortly.'}
  catch(e){status.textContent=e.message||'Enquiry could not be sent. Please call 82940 13555.'}
 }
+
+<style>
+/* Multi-page storefront navigation */
+.page-hidden{display:none!important}
+nav a[aria-current="page"]{color:#a7792e;font-weight:850}
+.mobile-dock a[aria-current="page"]{color:#a7792e}
+.page-nav-note{display:none}
+@media(max-width:760px){nav{display:none}}
+</style>
+<script>
+(function(){
+ const pageForId={shop:'shop',cart:'cart',bulk:'bulk',packages:'offers','wedding-package':'offers','start-furniture-business':'offers','customer-help':'contact',callback:'contact',feedback:'contact',about:'about',home:'home'};
+ const pageNames={home:'Home',shop:'Shop',offers:'Offers',cart:'My Cart',bulk:'Bulk Orders',contact:'Contact',about:'About'};
+ function pageOf(el){
+  if(el.classList.contains('hero')) return 'home';
+  if(el.id && pageForId[el.id]) return pageForId[el.id];
+  if(el.querySelector('.promo-strip,.categories,.photo-gallery')) return 'home';
+  return 'home';
+ }
+ function showPage(page,updateUrl){
+  if(!pageNames[page]) page='home';
+  document.querySelectorAll('.hero,main > section').forEach(el=>{
+   const visible=pageOf(el)===page;
+   el.classList.toggle('page-hidden',!visible);
+  });
+  document.querySelectorAll('nav a[href^="#"],.mobile-dock a[href^="#"]').forEach(a=>{
+   const target=(a.getAttribute('href')||'').slice(1);
+   const active=(pageForId[target]||target)===page;
+   if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  });
+  if(updateUrl){
+   const url=new URL(location.href);url.searchParams.set('page',page);url.hash='';
+   history.pushState({page},'',url);
+  }
+  window.scrollTo({top:0,behavior:'instant'});
+  document.title=page==='home'?'Bharat Furniture Sitamarhi | Beds, Sofas, Dining & Home Furniture':pageNames[page]+' | Bharat Furniture Sitamarhi';
+ }
+ document.addEventListener('click',function(event){
+  const a=event.target.closest('a[href^="#"]');
+  if(!a)return;
+  const id=(a.getAttribute('href')||'').slice(1);
+  const page=pageForId[id];
+  if(!page)return;
+  event.preventDefault();
+  if(id==='shop' && a.classList.contains('category')) {
+   const label=a.textContent.trim();
+   const categoryMap={Beds:'Beds',Sofas:'Sofas',Dining:'Dining',Almirahs:'Storage',Office:'Office'};
+   const selected=categoryMap[label];if(selected)document.getElementById('category').value=selected;
+   if(typeof render==='function')render();
+  }
+  showPage(page,true);
+ });
+ window.addEventListener('popstate',()=>showPage(new URLSearchParams(location.search).get('page')||'home',false));
+ const initial=new URLSearchParams(location.search).get('page')||'home';
+ showPage(initial,false);
+})();
+</script>
+
 render();
 </script>
 <script type="application/ld+json">
