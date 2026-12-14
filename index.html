@@ -68,7 +68,7 @@ footer{background:#132d24;color:#eaf0eb;padding:34px 0;margin-top:35px}.foot{dis
 <a class="category" href="#shop" onclick="filterCategory('Storage')"><span>🗄️</span>Almirahs</a>
 <a class="category" href="#shop" onclick="filterCategory('Office')"><span>🪑</span>Office</a>
 </div></section>
-<section class="section" id="shop"><div class="section-head"><div><div class="eyebrow" style="color:#a27a31">The collection</div><h2>Popular furniture</h2><p class="muted">Sample catalogue items — replace with verified product photos, specifications and prices before launch.</p></div><span class="pill">Compare up to 3</span></div>
+<section class="section" id="shop"><div class="section-head"><div><div class="eyebrow" style="color:#a27a31">The collection</div><h2>Popular furniture</h2><p class="muted">Starting prices shown are indicative. Confirm current stock, design and final price with the showroom.</p></div><span class="pill">Compare up to 3</span></div>
 <div class="toolbar"><input id="search" placeholder="Search furniture..." oninput="render()"><select id="category" onchange="render()"><option value="">All categories</option><option>Beds</option><option>Sofas</option><option>Dining</option><option>Storage</option><option>Office</option></select><button class="secondary" onclick="showCompare()">Compare (<span id="compareCount">0</span>)</button></div>
 <div class="products" id="products"></div><div class="panel" id="comparePanel" hidden style="margin-top:18px"></div>
 </section>
@@ -89,18 +89,18 @@ footer{background:#132d24;color:#eaf0eb;padding:34px 0;margin-top:35px}.foot{dis
 <footer><div class="wrap foot"><div><strong>BHARAT FURNITURE</strong><br><span class="muted" style="color:#c4d1c8">Bariyarpur Four Lane Chowk, Sitamarhi, Bihar</span></div><div>Retail • Wholesale • Manufacturing<br><span style="color:#c4d1c8">bharatfurniturestore.com</span></div></div></footer>
 <script>
 const products=[
-{id:1,name:"Sheesham Double Bed",cat:"Beds",price:19990,icon:"🛏️",desc:"Solid-wood style • Double size"},
-{id:2,name:"Designer Sofa Set 3+1+1",cat:"Sofas",price:28990,icon:"🛋️",desc:"Family seating • Multiple finishes"},
-{id:3,name:"Six-Seater Dining Set",cat:"Dining",price:24990,icon:"🍽️",desc:"Six chairs • Dining room"},
-{id:4,name:"Steel Almirah",cat:"Storage",price:12990,icon:"🗄️",desc:"Practical storage • Multiple sizes"},
-{id:5,name:"Office Desk & Chair",cat:"Office",price:9990,icon:"🪑",desc:"Workstation furniture"},
-{id:6,name:"Dressing Table",cat:"Storage",price:8990,icon:"🪞",desc:"Bedroom storage and mirror"}
+{id:1,name:"Double Bed",cat:"Beds",price:19990,icon:"🛏️",desc:"Multiple designs • Sheesham, Sagwan and more",priceLabel:"Starting from ₹19,990*"},
+{id:2,name:"Sofa Set",cat:"Sofas",price:10990,icon:"🛋️",desc:"3+1+1, L-shape and corner designs",priceLabel:"Starting from ₹10,990*"},
+{id:3,name:"Dining Table Set",cat:"Dining",price:null,icon:"🍽️",desc:"Four-seater and six-seater options",priceLabel:"Ask for current price"},
+{id:4,name:"Steel Almirah",cat:"Storage",price:12990,icon:"🗄️",desc:"Triveni and other storage options",priceLabel:"Starting from ₹12,990*"},
+{id:5,name:"Office Furniture",cat:"Office",price:null,icon:"🪑",desc:"Desks, chairs and institutional furniture",priceLabel:"Ask for current price"},
+{id:6,name:"Dressing Table",cat:"Storage",price:null,icon:"🪞",desc:"Multiple designs and finishes",priceLabel:"Ask for current price"}
 ];
 let saved=JSON.parse(localStorage.getItem("bf_saved")||"[]"), compared=[];
-function money(n){return "₹"+n.toLocaleString("en-IN")}
+function money(n){return n==null?"Ask for current price":"₹"+n.toLocaleString("en-IN")}
 function render(){let q=document.getElementById("search").value.toLowerCase(),c=document.getElementById("category").value;
 let list=products.filter(p=>(!q||(p.name+" "+p.cat).toLowerCase().includes(q))&&(!c||p.cat===c));
-document.getElementById("products").innerHTML=list.map(p=>`<article class="card"><div class="product-art">${p.icon}</div><div class="card-body"><div class="tag">${p.cat}</div><h3>${p.name}</h3><div class="muted">${p.desc}</div><div class="price">${money(p.price)}</div><div class="card-actions"><button onclick="toggleSaved(${p.id})" class="secondary">${saved.includes(p.id)?"♥ Saved":"♡ Wishlist"}</button><button onclick="toggleCompare(${p.id})" class="secondary">${compared.includes(p.id)?"✓ Added":"⇄ Compare"}</button></div></div></article>`).join("")||"<p>No products found.</p>";
+document.getElementById("products").innerHTML=list.map(p=>`<article class="card"><div class="product-art">${p.icon}</div><div class="card-body"><div class="tag">${p.cat}</div><h3>${p.name}</h3><div class="muted">${p.desc}</div><div class="price">${p.priceLabel||money(p.price)}</div><div class="card-actions"><button onclick="toggleSaved(${p.id})" class="secondary">${saved.includes(p.id)?"♥ Saved":"♡ Wishlist"}</button><button onclick="toggleCompare(${p.id})" class="secondary">${compared.includes(p.id)?"✓ Added":"⇄ Compare"}</button></div></div></article>`).join("")||"<p>No products found.</p>";
 document.getElementById("savedCount").textContent=saved.length;document.getElementById("compareCount").textContent=compared.length}
 function toggleSaved(id){saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];localStorage.setItem("bf_saved",JSON.stringify(saved));render()}
 function toggleCompare(id){if(compared.includes(id))compared=compared.filter(x=>x!==id);else if(compared.length<3)compared.push(id);else alert("Compare up to 3 products.");render()}
