@@ -188,12 +188,29 @@ footer{padding:50px 0 90px;background:linear-gradient(120deg,#102e25,#174b39)}
 @media(max-width:760px){.hero{min-height:540px!important;padding:76px 0 90px!important;background-position:61% center!important}.hero-grid{min-height:360px!important}.hero h1.brand-hero{font-size:clamp(3.5rem,13vw,5.6rem)!important;line-height:.86!important}.brand{font-size:1.28rem!important}}
 @media(max-width:390px){.hero h1.brand-hero{font-size:3.15rem!important}.hero .eyebrow{font-size:.64rem!important;letter-spacing:.12em!important}}
 
+
+/* Start-your-furniture-business promotional section */
+.business-start{margin:48px 0 60px;border-radius:26px;overflow:hidden;position:relative;isolation:isolate;color:#fff;background:#172f26;box-shadow:0 18px 50px #15271f20}
+.business-start:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,35,28,.97) 0%,rgba(12,35,28,.88) 48%,rgba(12,35,28,.2) 100%),url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=88') center/cover}
+.business-start-inner{padding:clamp(28px,5vw,62px);max-width:850px}
+.business-start .eyebrow{color:#f0cf8c}
+.business-start h2{font-size:clamp(2.1rem,5vw,4rem);line-height:1.03;letter-spacing:-.045em;margin:15px 0;color:#fff}
+.business-start h2 span{color:#f0c66f}
+.business-start p{max-width:620px;color:#f0f2ed;font-size:1.06rem;line-height:1.7}
+.business-benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:26px 0}
+.business-benefit{padding:13px 14px;border:1px solid #ffffff55;background:#ffffff13;border-radius:13px;backdrop-filter:blur(5px);font-weight:750}
+.business-benefit b{display:block;font-size:1.35rem;margin-bottom:4px;color:#f0c66f}
+.business-start .business-cta{display:inline-flex;align-items:center;gap:10px;padding:14px 21px;border-radius:999px;background:#edc779;color:#1b2b22;font-weight:850}
+.business-start .business-cta:after{content:"→";font-size:1.2rem}
+.business-start .business-footnote{font-size:.82rem;color:#e0e7e1;margin-top:15px}
+@media(max-width:650px){.business-start{margin:34px 0 42px;border-radius:19px}.business-start:before{background:linear-gradient(90deg,rgba(12,35,28,.94),rgba(12,35,28,.76)),url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=82') center/cover}.business-benefits{grid-template-columns:1fr 1fr;gap:8px}.business-benefit{font-size:.86rem;padding:11px}.business-start p{font-size:.96rem}}
+
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="#">BHARAT FURNITURE<small>QUALITY • VALUE • TRUST</small></a>
-<nav><a href="#shop">Shop</a><a href="#cart">My Cart</a><a href="#bulk">Bulk Orders</a><a href="#seller">Sell with us</a><a href="#about">About</a></nav>
+<nav><a href="#shop">Shop</a><a href="#start-furniture-business">Start a Store</a><a href="#cart">My Cart</a><a href="#bulk">Bulk Orders</a><a href="#seller">Sell with us</a><a href="#about">About</a></nav>
 <div class="actions"><button class="lang-btn" id="langToggle" onclick="toggleLanguage()">हिन्दी</button><button class="secondary" onclick="showSaved()">♡ Saved <span id="savedCount">0</span></button><a class="btn" href="#cart">Cart <span id="cartCount">0</span></a></div>
 </div></header>
 <div class="mobile-dock"><a href="#shop"><b>⌕</b><span>Shop</span></a><a href="#cart"><b>▣</b><span>Cart</span></a><a href="#bulk"><b>▤</b><span>Bulk</span></a><a href="#about"><b>⌂</b><span>About</span></a></div>
@@ -280,6 +297,25 @@ footer{padding:50px 0 90px;background:linear-gradient(120deg,#102e25,#174b39)}
         <a class="wedding-cta" href="https://wa.me/?text=Hello%20Bharat%20Furniture%2C%20I%20am%20interested%20in%20the%20Wedding%20Package%20priced%20at%20%E2%82%B935%2C000." target="_blank" rel="noopener">Enquire on WhatsApp</a>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="business-start" id="start-furniture-business" aria-labelledby="business-start-title">
+  <div class="business-start-inner">
+    <div class="eyebrow">YOUR FURNITURE BUSINESS JOURNEY STARTS HERE</div>
+    <h2 id="business-start-title">Planning to Start Your Own <span>Furniture Store?</span></h2>
+    <h3 style="font-size:clamp(1.25rem,2.5vw,1.8rem);margin:0;color:#fff">You're in the Right Place!</h3>
+    <p>Turn your business idea into a furniture store. Connect with Bharat Furniture for product selection, furniture sourcing and practical store-startup guidance.</p>
+    <div class="business-benefits">
+      <div class="business-benefit"><b>🛋️</b>Wide furniture range</div>
+      <div class="business-benefit"><b>🤝</b>Business guidance</div>
+      <div class="business-benefit"><b>🏬</b>Store setup support</div>
+      <div class="business-benefit"><b>🪑</b>Product selection</div>
+      <div class="business-benefit"><b>₹</b>Pricing enquiries</div>
+      <div class="business-benefit"><b>🚚</b>Supply enquiries</div>
+    </div>
+    <a class="business-cta" href="https://wa.me/?text=Hello%20Bharat%20Furniture%2C%20I%20want%20to%20start%20a%20furniture%20store.%20Please%20guide%20me%20about%20products%2C%20sourcing%20and%20store%20setup." target="_blank" rel="noopener">Discuss Your Furniture Business</a>
+    <div class="business-footnote">Product availability, pricing, supply and support are subject to discussion and confirmation.</div>
   </div>
 </section>
 <section class="section" id="about"><div class="notice"><strong>Launch note:</strong> This is a free static starter catalogue. Enquiry forms currently prepare a message for you to copy; they do not transmit or store submissions. Online payments, customer accounts, live seller dashboards, order tracking and automated WhatsApp messages are not connected yet.</div></section>
