@@ -1,25 +1,41 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
     function isStoreAdmin() {
-      return request.auth != null
-        && request.auth.token.email == "stmmjis@gmail.com";
+      return signedIn() && request.auth.token.email == "stmmjis@gmail.com";
+    }
+    function hasRole(roles) {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.active == true
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in roles;
+    }
+    function isManager() { return isStoreAdmin() || hasRole(['manager']); }
+    function canInventory() { return isManager() || hasRole(['inventory']); }
+    function canSell() { return isManager() || hasRole(['sales']); }
+
+    match /users/{userId} {
+      allow read: if isStoreAdmin() || (signedIn() && request.auth.uid == userId);
+      allow create, update, delete: if isStoreAdmin();
     }
     match /products/{productId} {
       allow read: if true;
-      allow create, update, delete: if isStoreAdmin();
+      allow create, update, delete: if canInventory();
     }
     match /sales/{saleId} {
-      allow read, create, update, delete: if isStoreAdmin();
+      allow read, create: if canSell();
+      allow update, delete: if isManager();
     }
     match /quotations/{quotationId} {
-      allow read, create, update, delete: if isStoreAdmin();
+      allow read, create: if canSell();
+      allow update, delete: if isManager();
     }
     match /customers/{customerId} {
-      allow read, write: if isStoreAdmin();
+      allow read, write: if isManager();
     }
     match /suppliers/{supplierId} {
-      allow read, write: if isStoreAdmin();
+      allow read, write: if isManager();
     }
   }
 }
