@@ -231,6 +231,57 @@ footer{padding:50px 0 90px;background:linear-gradient(120deg,#102e25,#174b39)}
 <div class="field"><label>Products supplied</label><textarea id="sellerProducts" placeholder="Furniture categories, location, wholesale range..."></textarea></div>
 <button onclick="submitEnquiry('seller')">Prepare seller enquiry</button><p class="muted" id="sellerMsg" aria-live="polite"></p></div>
 </section>
+
+<style>
+.wedding-package{background:linear-gradient(135deg,#fff8ef,#fff 55%,#f7e8df);border:1px solid #ead6c2;border-radius:28px;overflow:hidden;box-shadow:0 18px 55px rgba(77,35,20,.10)}
+.wedding-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:0}
+.wedding-photo{min-height:430px;position:relative;background:#eee}
+.wedding-photo img{width:100%;height:100%;min-height:430px;object-fit:cover;display:block}
+.wedding-copy{padding:clamp(22px,4vw,42px)}
+.wedding-kicker{display:inline-block;background:#7c2633;color:#fff;padding:7px 13px;border-radius:99px;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.wedding-copy h2{font-size:clamp(2rem,4vw,3.3rem);line-height:1.04;margin:15px 0 8px;color:#54202a}
+.wedding-price{font-size:clamp(2.5rem,5vw,4rem);font-weight:950;letter-spacing:-.06em;color:#9b6427;margin:12px 0}
+.wedding-items{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:22px 0;padding:0;list-style:none}
+.wedding-items li{font-size:.94rem;display:flex;gap:9px;align-items:flex-start;color:#342b27}
+.wedding-items li:before{content:"✓";font-weight:900;color:#a36a2e}
+.wedding-note{font-size:.85rem;color:#76675e;margin:0 0 18px}
+.wedding-cta{display:inline-flex;align-items:center;justify-content:center;background:#7c2633;color:#fff!important;padding:14px 22px;border-radius:12px;font-weight:800;text-decoration:none;box-shadow:0 8px 18px #7c263333}
+@media(max-width:760px){.wedding-grid{grid-template-columns:1fr}.wedding-photo,.wedding-photo img{min-height:260px;max-height:340px}.wedding-items{grid-template-columns:1fr 1fr;gap:10px}}
+@media(max-width:390px){.wedding-items{grid-template-columns:1fr}}
+</style>
+<section class="section" id="wedding-package">
+  <div class="wedding-package">
+    <div class="wedding-grid">
+      <div class="wedding-photo">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1400&q=88" alt="Elegant furnished bedroom with a modern double bed">
+      </div>
+      <div class="wedding-copy">
+        <span class="wedding-kicker">Bharat Furniture • Special Offer</span>
+        <h2>Wedding Package</h2>
+        <p class="muted">A complete home-furnishing starter package for a new beginning.</p>
+        <div class="wedding-price">₹35,000</div>
+        <p><strong>Package includes:</strong></p>
+        <ul class="wedding-items">
+          <li>Double storage bed</li>
+          <li>Double bed mattress</li>
+          <li>Dressing table</li>
+          <li>Dining table</li>
+          <li>Chairs – 2</li>
+          <li>Centre table</li>
+          <li>Stool</li>
+          <li>Double bed bedsheet</li>
+          <li>Pillows – 2</li>
+          <li>Pillow covers – 2</li>
+          <li>Bucket</li>
+          <li>Mug</li>
+          <li>Footmat</li>
+        </ul>
+        <p class="wedding-note">Package price: ₹35,000. Product designs, finishes and availability are subject to confirmation at the store.</p>
+        <a class="wedding-cta" href="https://wa.me/?text=Hello%20Bharat%20Furniture%2C%20I%20am%20interested%20in%20the%20Wedding%20Package%20priced%20at%20%E2%82%B935%2C000." target="_blank" rel="noopener">Enquire on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="section" id="about"><div class="notice"><strong>Launch note:</strong> This is a free static starter catalogue. Enquiry forms currently prepare a message for you to copy; they do not transmit or store submissions. Online payments, customer accounts, live seller dashboards, order tracking and automated WhatsApp messages are not connected yet.</div></section>
 </main>
 <footer><div class="wrap foot"><div><strong>BHARAT FURNITURE</strong><br><span class="muted" style="color:#c4d1c8">Bariyarpur Four Lane Chowk, Sitamarhi, Bihar</span></div><div>Retail • Wholesale • Manufacturing<br><span style="color:#c4d1c8">bharatfurniturestore.com</span></div></div></footer>
