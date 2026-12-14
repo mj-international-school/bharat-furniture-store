@@ -265,6 +265,24 @@ footer{padding:50px 0 90px;background:linear-gradient(120deg,#102e25,#174b39)}
 .business-ribbon span[lang="hi"]{font-family:"Noto Sans Devanagari",system-ui,sans-serif;letter-spacing:0;font-size:clamp(.95rem,1.8vw,1.18rem)}
 .business-ribbon i{color:#edc779;font-style:normal;padding:0 5px}
 @media(max-width:520px){.business-ribbon{padding:9px 0}.business-ribbon .wrap{gap:3px;flex-direction:column}.business-ribbon span{font-size:.82rem;letter-spacing:.045em}.business-ribbon span[lang="hi"]{font-size:.94rem}}
+
+/* Beautiful cart placed directly after the product catalogue */
+#cart{padding-top:34px;padding-bottom:46px;scroll-margin-top:92px}
+#cart .section-head{margin-bottom:18px}
+#cart .section-head>div{width:100%;padding:24px 26px;border-radius:20px;background:linear-gradient(115deg,#103b30,#28634b);color:#fff;box-shadow:0 14px 32px #103b3022}
+#cart .section-head .eyebrow{color:#f0cf8c!important}
+#cart .section-head h2{color:#fff;margin:5px 0}
+#cart .section-head p{color:#e2ece5;margin:6px 0 0}
+#cart>.panel{padding:25px 26px;border:1px solid #e9e3d7;background:linear-gradient(145deg,#fff 0%,#fbfaf6 100%);box-shadow:0 14px 38px #17251f12}
+#cart .cart-list{min-height:74px;gap:0}
+#cart .cart-row{align-items:center;padding:15px 4px;border-bottom:1px solid #eee9df}
+#cart .cart-row strong{color:#173f32}
+#cart .qty{background:#f3f5f0;border:1px solid #e5e9e1;border-radius:99px;padding:4px}
+#cart .qty button{min-width:32px;min-height:32px;border-radius:50%;padding:4px 9px}
+#cart .cart-actions{padding-top:5px}
+#cart .cart-actions button{min-height:45px;padding:12px 20px}
+#cart #orderMsg{margin:16px 0 0;padding:12px 14px;border-radius:12px;background:#f5f3ed;line-height:1.6}
+@media(max-width:600px){#cart{padding-top:24px}#cart .section-head>div{padding:20px 18px}#cart>.panel{padding:17px}#cart .cart-row{gap:8px}#cart .cart-actions{display:grid;grid-template-columns:1fr}#cart .cart-actions button{width:100%}}
 </style>
 </head>
 <body>
@@ -295,8 +313,9 @@ footer{padding:50px 0 90px;background:linear-gradient(120deg,#102e25,#174b39)}
 <div class="toolbar"><input id="search" placeholder="Search furniture..." oninput="render()"><select id="category" onchange="render()"><option value="">All categories</option><option disabled>Hindi / हिन्दी</option><option>Beds</option><option>Sofas</option><option>Dining</option><option>Storage</option><option>Office</option></select><button class="secondary" onclick="showCompare()">Compare (<span id="compareCount">0</span>)</button></div>
 <div class="products" id="products"></div><div class="panel" id="comparePanel" hidden style="margin-top:18px"></div><div class="cartbar"><div><strong>Build your furniture order</strong><br><span style="color:#e1e9e3">Add items to your cart and send an order enquiry.</span></div><a class="btn" style="background:#e1b75f;color:#1d2c25" href="#cart">View cart</a></div>
 </section>
-<section class="section"><div class="section-head"><div><div class="eyebrow" style="color:#a27a31">Furniture inspiration</div><h2>Explore beautiful spaces</h2><p class="muted">A glimpse of furniture styles for bedrooms, living rooms and dining spaces.</p></div></div><div class="photo-gallery"><img loading="lazy" src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1000&q=85" alt="Warm modern living room furniture"><img loading="lazy" src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=700&q=80" alt="Bedroom furniture"><img loading="lazy" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=80" alt="Dining and living furniture"><img loading="lazy" src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=700&q=80" alt="Contemporary sofa"><img loading="lazy" src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=700&q=80" alt="Office furniture"></div></section>
 <section class="section" id="cart"><div class="section-head"><div><div class="eyebrow" style="color:#a27a31">Your selection</div><h2>Shopping cart</h2><p class="muted">Review quantities and send your order request to Bharat Furniture.</p></div></div><div class="panel"><div id="cartItems" class="cart-list">Your cart is empty.</div><div class="cart-actions" style="margin-top:18px"><button onclick="sendOrder()">Send order enquiry on WhatsApp</button><button class="secondary" onclick="clearCart()">Clear cart</button></div><p class="muted" id="orderMsg" aria-live="polite">No payment is collected on this website. We will confirm stock, delivery and final price before accepting an order.</p></div></section>
+<section class="section"><div class="section-head"><div><div class="eyebrow" style="color:#a27a31">Furniture inspiration</div><h2>Explore beautiful spaces</h2><p class="muted">A glimpse of furniture styles for bedrooms, living rooms and dining spaces.</p></div></div><div class="photo-gallery"><img loading="lazy" src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1000&q=85" alt="Warm modern living room furniture"><img loading="lazy" src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=700&q=80" alt="Bedroom furniture"><img loading="lazy" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=80" alt="Dining and living furniture"><img loading="lazy" src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=700&q=80" alt="Contemporary sofa"><img loading="lazy" src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=700&q=80" alt="Office furniture"></div></section>
+
 <section class="section two" id="bulk">
 <div class="panel"><div class="eyebrow" style="color:#a27a31">Institutional & wholesale</div><h2>Need furniture in bulk?</h2><p class="muted">Hotels, schools, offices, hostels and dealers can request a customised quotation.</p>
 <div class="field"><label>Organisation name</label><input id="org" placeholder="School / hotel / office name"></div>
