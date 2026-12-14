@@ -30,7 +30,8 @@ service cloud.firestore {
       allow update, delete: if isManager();
     }
     match /sales/{saleId} {
-      allow read, create: if canSell();
+      allow read: if canSell() || canInventory();
+      allow create: if canSell();
       allow update, delete: if isManager();
     }
     match /quotations/{quotationId} {
