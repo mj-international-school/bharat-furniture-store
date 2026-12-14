@@ -205,6 +205,32 @@ footer{padding:50px 0 90px;background:linear-gradient(120deg,#102e25,#174b39)}
 .business-start .business-footnote{font-size:.82rem;color:#e0e7e1;margin-top:15px}
 @media(max-width:650px){.business-start{margin:34px 0 42px;border-radius:19px}.business-start:before{background:linear-gradient(90deg,rgba(12,35,28,.94),rgba(12,35,28,.76)),url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=82') center/cover}.business-benefits{grid-template-columns:1fr 1fr;gap:8px}.business-benefit{font-size:.86rem;padding:11px}.business-start p{font-size:.96rem}}
 
+
+/* Mobile polish and customer-facing About section */
+.about-section{padding:28px 0 34px}
+.about-card{background:#fff;border:1px solid #eee8dc;border-radius:22px;padding:clamp(22px,4vw,38px);box-shadow:0 10px 32px #17251f0b}
+.about-card h2{max-width:720px;margin:8px 0 12px}
+.about-card p{max-width:760px;color:var(--muted);line-height:1.75}
+.about-address{margin:18px 0;color:#30443a;line-height:1.7}
+@media(max-width:760px){
+ .business-start{margin:26px 0 18px}
+ .about-section{padding:16px 0 28px}
+ .about-card{padding:21px 18px;border-radius:18px}
+ footer{padding:30px 0 calc(100px + env(safe-area-inset-bottom))}
+ .mobile-dock{padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+}
+@media(max-width:470px){
+ .nav{height:auto;min-height:66px;gap:7px;padding:8px 0}
+ .brand{font-size:1.02rem!important;margin-left:38px;letter-spacing:.025em!important;flex:1;min-width:0}
+ .brand small{font-size:.47rem!important;letter-spacing:.12em!important;white-space:nowrap}
+ .brand:before{width:30px;height:30px;margin-left:-37px}
+ .actions{gap:5px;flex-shrink:0}
+ .actions .lang-btn{font-size:.82rem;padding:7px 8px}
+ .actions .btn{font-size:.78rem;padding:9px 10px;white-space:nowrap}
+ .hero{padding-top:48px!important}
+ .business-start .business-cta{max-width:100%;font-size:.94rem;padding:13px 16px}
+}
+
 </style>
 </head>
 <body>
@@ -318,7 +344,15 @@ footer{padding:50px 0 90px;background:linear-gradient(120deg,#102e25,#174b39)}
     <div class="business-footnote">Product availability, pricing, supply and support are subject to discussion and confirmation.</div>
   </div>
 </section>
-<section class="section" id="about"><div class="notice"><strong>Launch note:</strong> This is a free static starter catalogue. Enquiry forms currently prepare a message for you to copy; they do not transmit or store submissions. Online payments, customer accounts, live seller dashboards, order tracking and automated WhatsApp messages are not connected yet.</div></section>
+<section class="section about-section" id="about">
+  <div class="about-card">
+    <div class="eyebrow" style="color:#a27a31">Visit our showroom</div>
+    <h2>Furniture for every space. Service you can trust.</h2>
+    <p>Explore furniture for your home, office, school or institution at Bharat Furniture. Visit our showroom in Sitamarhi to check designs, materials, availability and current prices.</p>
+    <div class="about-address"><b>Bharat Furniture</b><br>Bariyarpur Four Lane Chowk, under Hotel Amrapali,<br>Sitamarhi, Bihar, India</div>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Bharat+Furniture+Bariyarpur+Four+Lane+Chowk+Sitamarhi+Bihar" target="_blank" rel="noopener">Get directions</a>
+  </div>
+</section>
 </main>
 <footer><div class="wrap foot"><div><strong>BHARAT FURNITURE</strong><br><span class="muted" style="color:#c4d1c8">Bariyarpur Four Lane Chowk, Sitamarhi, Bihar</span></div><div>Retail • Wholesale • Manufacturing<br><span style="color:#c4d1c8">bharatfurniturestore.com</span></div></div></footer>
 <script>
@@ -359,16 +393,23 @@ function toggleCompare(id){if(compared.includes(id))compared=compared.filter(x=>
 function filterCategory(c){document.getElementById("category").value=c;render()}
 function showSaved(){alert(saved.length?"Saved: "+products.filter(p=>saved.includes(p.id)).map(p=>p.name).join(", "):"Your wishlist is empty.")}
 function showCompare(){let panel=document.getElementById("comparePanel");panel.hidden=false;let items=products.filter(p=>compared.includes(p.id));panel.innerHTML="<h3>Product comparison</h3>"+(items.length?items.map(p=>`<p><strong>${p.name}</strong> — ${money(p.price)} — ${p.cat}</p>`).join(""):"<p>Select products using Compare to see them here.</p>")}
-function submitEnquiry(type){let bulk=type==="bulk",data=bulk?{name:document.getElementById("org").value,phone:document.getElementById("phone").value,details:document.getElementById("requirements").value}:{name:document.getElementById("sellerName").value,phone:document.getElementById("sellerPhone").value,details:document.getElementById("sellerProducts").value};
+function submitEnquiry(type){
+let bulk=type==="bulk";
+let data=bulk
+ ?{name:document.getElementById("org").value.trim(),phone:document.getElementById("phone").value.trim(),details:document.getElementById("requirements").value.trim()}
+ :{name:document.getElementById("sellerName").value.trim(),phone:document.getElementById("sellerPhone").value.trim(),details:document.getElementById("sellerProducts").value.trim()};
+if(!data.name||!data.phone){alert("Please enter your name and contact number.");return}
 let msg=`${bulk?"Bulk quotation":"Seller partnership"} enquiry
 Name: ${data.name}
 Phone: ${data.phone}
 Details: ${data.details}
 
 Please contact Bharat Furniture.`;
-if(!data.name||!data.phone){alert("Please enter name and contact number.");return}
-navigator.clipboard?.writeText(msg).then(()=>alert("Enquiry text copied. Send it to Bharat Furniture through your preferred contact channel." )).catch(()=>alert(msg));
-document.getElementById(bulk?"bulkMsg":"sellerMsg").textContent="Enquiry text prepared. No message has been sent or stored.";
+let url="https://wa.me/?text="+encodeURIComponent(msg);
+let opened=window.open(url,"_blank","noopener");
+document.getElementById(bulk?"bulkMsg":"sellerMsg").textContent=opened
+ ?"WhatsApp opened with your enquiry. Select the Bharat Furniture contact and tap Send."
+ :"Your enquiry is ready. Allow pop-ups or open WhatsApp and share the prepared enquiry.";
 }
 render();
 </script>
