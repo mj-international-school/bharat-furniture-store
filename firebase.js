@@ -1,7 +1,7 @@
 // Bharat Furniture Firebase client configuration.
 // This file contains the public web-app config; never put service-account credentials here.
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-import { getAuth, RecaptchaVerifier, signInWithPhoneNumber, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 import { getFirestore } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -16,4 +16,4 @@ const firebaseConfig = {
 export const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const db = getFirestore(app);
-export { RecaptchaVerifier, signInWithPhoneNumber, onAuthStateChanged, signOut };
+export { signInWithEmailAndPassword, onAuthStateChanged, signOut };
