@@ -45,6 +45,51 @@ footer{background:#132d24;color:#eaf0eb;padding:34px 0;margin-top:35px}.foot{dis
 .pill{display:inline-block;border-radius:999px;background:#e8efe9;color:var(--green);padding:5px 10px;font-size:.78rem;font-weight:800}
 @media(max-width:760px){nav{display:none}.hero-grid,.two{grid-template-columns:1fr}.hero{padding:42px 0}.hero-art{min-height:220px}.room{transform:scale(.85)}.categories{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:1fr 1fr}.section{padding:35px 0}}
 @media(max-width:470px){.products{grid-template-columns:1fr}.actions .secondary{display:none}.nav{height:64px}}
+
+/* Modern visual refresh */
+:root{--cream:#f6f3ec;--green:#123f32;--gold:#c99743;--ink:#17251f}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;background:#faf9f6}
+header{box-shadow:0 5px 24px #132d2410}
+.brand{font-size:1.28rem;letter-spacing:.04em}
+.hero{padding:76px 0 70px;background:linear-gradient(100deg,#102f27ed 0%,#143f32d9 48%,#143f3260 100%),url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=85') center/cover}
+.hero-grid{min-height:390px}
+.hero h1{max-width:700px;text-wrap:balance}
+.hero-art{display:none}
+.hero .btn{border-radius:9px;padding:14px 22px;box-shadow:0 8px 22px #0002}
+.section{padding:58px 0}
+.section-head{margin-bottom:26px}
+.category{border:0;border-radius:16px;padding:0;overflow:hidden;position:relative;min-height:150px;display:flex;align-items:end;justify-content:center;color:white;text-shadow:0 2px 8px #000;box-shadow:0 8px 25px #17251f16;background-size:cover;background-position:center;transition:transform .2s}
+.category:hover{transform:translateY(-4px)}
+.category span{display:none}
+.category:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#101c18c9,transparent 75%)}
+.category{isolation:isolate;padding-bottom:15px}
+.category:after{content:"";position:absolute;inset:0;z-index:-1;background:inherit}
+.category:nth-child(1){background-image:url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=650&q=80')}
+.category:nth-child(2){background-image:url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=650&q=80')}
+.category:nth-child(3){background-image:url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=650&q=80')}
+.category:nth-child(4){background-image:url('https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=650&q=80')}
+.category:nth-child(5){background-image:url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=650&q=80')}
+.products{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{border:0;border-radius:18px;box-shadow:0 7px 28px #18231f12;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-5px);box-shadow:0 15px 35px #18231f1c}
+.product-art{height:225px;display:block;overflow:hidden;background:#eee}
+.product-art img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .35s}
+.card:hover .product-art img{transform:scale(1.045)}
+.card-body{padding:19px}
+.card h3{font-size:1.18rem}
+.card-actions button{border-radius:9px}
+button,.btn{border-radius:9px}
+.panel{border:0;box-shadow:0 8px 28px #18231f0e;border-radius:18px}
+.cartbar{border-radius:18px;background:linear-gradient(110deg,#123f32,#28634b)}
+.promo-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:12px 0 4px}
+.promo{background:#fff;border-radius:16px;padding:18px;border:1px solid #ebe7dd}
+.promo strong{display:block;color:var(--green);font-size:1.05rem}
+.photo-gallery{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:180px 180px;gap:12px}
+.photo-gallery img{width:100%;height:100%;object-fit:cover;border-radius:15px}
+.photo-gallery img:first-child{grid-row:span 2}
+@media(max-width:760px){.hero{padding:54px 0}.hero-grid{min-height:300px}.products{grid-template-columns:repeat(2,minmax(0,1fr))}.category{min-height:125px}.section{padding:40px 0}.photo-gallery{grid-template-columns:1fr 1fr;grid-template-rows:150px 150px}.photo-gallery img:first-child{grid-row:auto;grid-column:span 2}.promo-strip{grid-template-columns:1fr}}
+@media(max-width:470px){.products{grid-template-columns:1fr 1fr}.product-art{height:155px}.card-body{padding:13px}.card-actions button{font-size:.72rem;padding:8px 9px}.hero h1{font-size:2.45rem}.category{min-height:110px}}
+
 </style>
 </head>
 <body>
@@ -57,9 +102,10 @@ footer{background:#132d24;color:#eaf0eb;padding:34px 0;margin-top:35px}.foot{dis
 <div><div class="eyebrow">Made for your space</div><h1>Furniture that makes a house feel like home.</h1>
 <p>Explore thoughtfully selected furniture for homes, offices, schools and institutions. Retail, wholesale and custom furniture enquiries welcome.</p>
 <a class="btn" style="background:#e1b75f;color:#1d2c25" href="#shop">Explore collection</a></div>
-<div class="hero-art"><div class="room"><div class="window"></div><div class="sofa"></div><div class="table"></div></div></div>
+
 </div></section>
 <main class="wrap">
+<section class="section" style="padding-top:24px;padding-bottom:12px"><div class="promo-strip"><div class="promo"><strong>Made for every home</strong><span class="muted">Beds, sofas, dining and more</span></div><div class="promo"><strong>Retail & bulk enquiries</strong><span class="muted">Homes, schools, offices and hotels</span></div><div class="promo"><strong>Visit our showroom</strong><span class="muted">Bariyarpur Four Lane Chowk, Sitamarhi</span></div></div></section>
 <section class="section"><div class="section-head"><div><div class="eyebrow" style="color:#a27a31">Browse by category</div><h2>Find your furniture</h2></div><span class="pill">Sitamarhi, Bihar</span></div>
 <div class="categories">
 <a class="category" href="#shop" onclick="filterCategory('Beds')"><span>🛏️</span>Beds</a>
@@ -72,6 +118,7 @@ footer{background:#132d24;color:#eaf0eb;padding:34px 0;margin-top:35px}.foot{dis
 <div class="toolbar"><input id="search" placeholder="Search furniture..." oninput="render()"><select id="category" onchange="render()"><option value="">All categories</option><option disabled>Hindi / हिन्दी</option><option>Beds</option><option>Sofas</option><option>Dining</option><option>Storage</option><option>Office</option></select><button class="secondary" onclick="showCompare()">Compare (<span id="compareCount">0</span>)</button></div>
 <div class="products" id="products"></div><div class="panel" id="comparePanel" hidden style="margin-top:18px"></div><div class="cartbar"><div><strong>Build your furniture order</strong><br><span style="color:#e1e9e3">Add items to your cart and send an order enquiry.</span></div><a class="btn" style="background:#e1b75f;color:#1d2c25" href="#cart">View cart</a></div>
 </section>
+<section class="section"><div class="section-head"><div><div class="eyebrow" style="color:#a27a31">Furniture inspiration</div><h2>Explore beautiful spaces</h2><p class="muted">A glimpse of furniture styles for bedrooms, living rooms and dining spaces.</p></div></div><div class="photo-gallery"><img loading="lazy" src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1000&q=85" alt="Warm modern living room furniture"><img loading="lazy" src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=700&q=80" alt="Bedroom furniture"><img loading="lazy" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=80" alt="Dining and living furniture"><img loading="lazy" src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=700&q=80" alt="Contemporary sofa"><img loading="lazy" src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=700&q=80" alt="Office furniture"></div></section>
 <section class="section" id="cart"><div class="section-head"><div><div class="eyebrow" style="color:#a27a31">Your selection</div><h2>Shopping cart</h2><p class="muted">Review quantities and send your order request to Bharat Furniture.</p></div></div><div class="panel"><div id="cartItems" class="cart-list">Your cart is empty.</div><div class="cart-actions" style="margin-top:18px"><button onclick="sendOrder()">Send order enquiry on WhatsApp</button><button class="secondary" onclick="clearCart()">Clear cart</button></div><p class="muted" id="orderMsg" aria-live="polite">No payment is collected on this website. We will confirm stock, delivery and final price before accepting an order.</p></div></section>
 <section class="section two" id="bulk">
 <div class="panel"><div class="eyebrow" style="color:#a27a31">Institutional & wholesale</div><h2>Need furniture in bulk?</h2><p class="muted">Hotels, schools, offices, hostels and dealers can request a customised quotation.</p>
@@ -93,27 +140,27 @@ const translations={
 "QUALITY • VALUE • TRUST":"गुणवत्ता • उचित मूल्य • विश्वास","Shop":"खरीदारी","My Cart":"मेरी कार्ट","Bulk Orders":"थोक ऑर्डर","Sell with us":"हमारे साथ जुड़ें","About":"हमारे बारे में","Made for your space":"आपके घर के लिए","Furniture that makes a house feel like home.":"ऐसा फर्नीचर, जो घर को अपना-सा बनाए।","Explore thoughtfully selected furniture for homes, offices, schools and institutions. Retail, wholesale and custom furniture enquiries welcome.":"घर, कार्यालय, स्कूल और संस्थानों के लिए चुना हुआ फर्नीचर देखें। खुदरा, थोक और कस्टम ऑर्डर के लिए संपर्क करें।","Explore collection":"कलेक्शन देखें","Browse by category":"श्रेणी के अनुसार देखें","Find your furniture":"अपना फर्नीचर चुनें","Beds":"बेड","Sofas":"सोफा","Dining":"डाइनिंग","Almirahs":"अलमारी","Office":"ऑफिस","The collection":"हमारा कलेक्शन","Popular furniture":"लोकप्रिय फर्नीचर","Starting prices shown are indicative. Confirm current stock, design and final price with the showroom.":"दिखाई गई शुरुआती कीमतें सांकेतिक हैं। उपलब्धता, डिजाइन और अंतिम कीमत शोरूम से पुष्टि करें।","Compare up to 3":"3 उत्पादों की तुलना करें","Search furniture...":"फर्नीचर खोजें...","All categories":"सभी श्रेणियाँ","Your selection":"आपका चयन","Shopping cart":"शॉपिंग कार्ट","Review quantities and send your order request to Bharat Furniture.":"मात्रा जाँचें और भारत फर्नीचर को ऑर्डर अनुरोध भेजें।","Your cart is empty.":"आपकी कार्ट खाली है।","Send order enquiry on WhatsApp":"WhatsApp पर ऑर्डर पूछताछ भेजें","Clear cart":"कार्ट खाली करें","No payment is collected on this website. We will confirm stock, delivery and final price before accepting an order.":"इस वेबसाइट पर भुगतान नहीं लिया जाता। ऑर्डर स्वीकार करने से पहले स्टॉक, डिलीवरी और अंतिम कीमत की पुष्टि होगी।","Institutional & wholesale":"संस्थागत एवं थोक","Need furniture in bulk?":"थोक में फर्नीचर चाहिए?","Hotels, schools, offices, hostels and dealers can request a customised quotation.":"होटल, स्कूल, कार्यालय, हॉस्टल और डीलर विशेष कोटेशन माँग सकते हैं।","Organisation name":"संस्था का नाम","Contact number":"संपर्क नंबर","Requirements":"आवश्यकता","Prepare enquiry":"पूछताछ तैयार करें","Partner with us":"हमारे साझेदार बनें","Become a seller":"विक्रेता बनें","Furniture manufacturers, wholesalers and suppliers can submit a partnership enquiry. All listings are subject to Bharat Furniture approval.":"फर्नीचर निर्माता, थोक विक्रेता और सप्लायर साझेदारी के लिए संपर्क करें। सभी लिस्टिंग भारत फर्नीचर की स्वीकृति के अधीन हैं।","Business name":"व्यवसाय का नाम","Products supplied":"उपलब्ध उत्पाद","Prepare seller enquiry":"विक्रेता पूछताछ तैयार करें","Launch note:":"महत्वपूर्ण सूचना:","This is a free static starter catalogue. Enquiry forms currently prepare a message for you to copy; they do not transmit or store submissions. Online payments, customer accounts, live seller dashboards, order tracking and automated WhatsApp messages are not connected yet.":"यह निःशुल्क प्रारंभिक कैटलॉग है। पूछताछ फॉर्म केवल कॉपी करने के लिए संदेश तैयार करते हैं; वे जानकारी भेजते या सहेजते नहीं हैं। ऑनलाइन भुगतान, ग्राहक खाते, विक्रेता डैशबोर्ड, ऑर्डर ट्रैकिंग और स्वचालित WhatsApp संदेश अभी जुड़े नहीं हैं।","Retail • Wholesale • Manufacturing":"खुदरा • थोक • निर्माण","Bariyarpur Four Lane Chowk, Sitamarhi, Bihar":"बैरियारपुर फोर लेन चौक, सीतामढ़ी, बिहार","Add to cart":"कार्ट में जोड़ें","Wishlist":"विशलिस्ट","Compare":"तुलना करें","Product comparison":"उत्पाद तुलना","Saved":"सहेजे गए","Ask for current price":"वर्तमान कीमत पूछें","Starting from ₹19,990*":"₹19,990* से शुरू","Starting from ₹10,990*":"₹10,990* से शुरू","Starting from ₹12,990*":"₹12,990* से शुरू","Multiple designs • Sheesham, Sagwan and more":"अलग-अलग डिजाइन • शीशम, सागवान आदि","3+1+1, L-shape and corner designs":"3+1+1, एल-शेप और कॉर्नर डिजाइन","Four-seater and six-seater options":"4 और 6 सीटर विकल्प","Triveni and other storage options":"त्रिवेणी और अन्य स्टोरेज विकल्प","Desks, chairs and institutional furniture":"डेस्क, कुर्सियाँ और संस्थागत फर्नीचर","Multiple designs and finishes":"अनेक डिजाइन और फिनिश","Single beds in different materials and finishes":"अलग-अलग सामग्री और फिनिश में सिंगल बेड","Modern and classic centre tables":"मॉडर्न और क्लासिक सेंटर टेबल","Mattresses in different sizes and comfort options":"अलग-अलग आकार और आराम वाले गद्दे","Decorative home temples in multiple designs":"अनेक डिजाइन के पूजा मंदिर","Home, office and institutional seating":"घर, ऑफिस और संस्थानों के लिए कुर्सियाँ","L-shaped and corner sofa options":"एल-शेप और कॉर्नर सोफा विकल्प"};
 let currentLanguage="en";
 function toggleLanguage(){currentLanguage=currentLanguage==="en"?"hi":"en";document.documentElement.lang=currentLanguage;document.getElementById("langToggle").textContent=currentLanguage==="en"?"हिन्दी":"English";applyLanguage();render()}
-function applyLanguage(){let walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),node;while(node=walker.nextNode()){let t=node.nodeValue.trim();if(translations[t])node.nodeValue=node.nodeValue.replace(t,tr(t))}document.querySelectorAll("input[placeholder],textarea[placeholder]").forEach(el=>{let base=el.dataset.basePlaceholder||el.placeholder;el.dataset.basePlaceholder=base;if(translations[base])el.placeholder=tr(base)});document.getElementById("search").placeholder=tr("Search furniture...");}
+const originalTextNodes=new WeakMap();\nfunction applyLanguage(){let walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),node;while(node=walker.nextNode()){if(!originalTextNodes.has(node))originalTextNodes.set(node,node.nodeValue);let original=originalTextNodes.get(node),t=original.trim();node.nodeValue=translations[t]&&currentLanguage==="hi"?original.replace(t,tr(t)):original;}document.querySelectorAll("input[placeholder],textarea[placeholder]").forEach(el=>{let base=el.dataset.basePlaceholder||el.placeholder;el.dataset.basePlaceholder=base;if(translations[base])el.placeholder=tr(base)});document.getElementById("search").placeholder=tr("Search furniture...");}
 function tr(s){return currentLanguage==="hi"?(translations[s]||s):s}
 const products=[
-{id:1,name:"Double Bed",cat:"Beds",price:19990,icon:"🛏️",desc:"Multiple designs • Sheesham, Sagwan and more",priceLabel:"Starting from ₹19,990*"},
-{id:2,name:"Sofa Set",cat:"Sofas",price:10990,icon:"🛋️",desc:"3+1+1, L-shape and corner designs",priceLabel:"Starting from ₹10,990*"},
-{id:3,name:"Dining Table Set",cat:"Dining",price:null,icon:"🍽️",desc:"Four-seater and six-seater options",priceLabel:"Ask for current price"},
-{id:4,name:"Steel Almirah",cat:"Storage",price:12990,icon:"🗄️",desc:"Triveni and other storage options",priceLabel:"Starting from ₹12,990*"},
-{id:5,name:"Office Furniture",cat:"Office",price:null,icon:"🪑",desc:"Desks, chairs and institutional furniture",priceLabel:"Ask for current price"},
-{id:6,name:"Dressing Table",cat:"Storage",price:null,icon:"🪞",desc:"Multiple designs and finishes",priceLabel:"Ask for current price"},
-{id:7,name:"Single Bed",cat:"Beds",price:null,icon:"🛏️",desc:"Single beds in different materials and finishes",priceLabel:"Ask for current price"},
-{id:8,name:"Centre Table",cat:"Living Room",price:null,icon:"🪵",desc:"Modern and classic centre tables",priceLabel:"Ask for current price"},
-{id:9,name:"Mattress",cat:"Bedding",price:null,icon:"🛌",desc:"Mattresses in different sizes and comfort options",priceLabel:"Ask for current price"},
-{id:10,name:"Temple",cat:"Home Decor",price:null,icon:"🛕",desc:"Decorative home temples in multiple designs",priceLabel:"Ask for current price"},
-{id:11,name:"Chairs & Tables",cat:"Office",price:null,icon:"🪑",desc:"Home, office and institutional seating",priceLabel:"Ask for current price"},
-{id:12,name:"Corner Sofa",cat:"Sofas",price:null,icon:"🛋️",desc:"L-shaped and corner sofa options",priceLabel:"Ask for current price"}
+{id:1,name:"Double Bed",cat:"Beds",price:19990,icon:"🛏️",image:"https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=82",desc:"Multiple designs • Sheesham, Sagwan and more",priceLabel:"Starting from ₹19,990*"},
+{id:2,name:"Sofa Set",cat:"Sofas",price:10990,icon:"🛋️",image:"https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=82",desc:"3+1+1, L-shape and corner designs",priceLabel:"Starting from ₹10,990*"},
+{id:3,name:"Dining Table Set",cat:"Dining",price:null,icon:"🍽️",image:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=82",desc:"Four-seater and six-seater options",priceLabel:"Ask for current price"},
+{id:4,name:"Steel Almirah",cat:"Storage",price:12990,icon:"🗄️",image:"https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=900&q=82",desc:"Triveni and other storage options",priceLabel:"Starting from ₹12,990*"},
+{id:5,name:"Office Furniture",cat:"Office",price:null,icon:"🪑",image:"https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=82",desc:"Desks, chairs and institutional furniture",priceLabel:"Ask for current price"},
+{id:6,name:"Dressing Table",cat:"Storage",price:null,icon:"🪞",image:"https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=82",desc:"Multiple designs and finishes",priceLabel:"Ask for current price"},
+{id:7,name:"Single Bed",cat:"Beds",price:null,icon:"🛏️",image:"https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=82",desc:"Single beds in different materials and finishes",priceLabel:"Ask for current price"},
+{id:8,name:"Centre Table",cat:"Living Room",price:null,icon:"🪵",image:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=82",desc:"Modern and classic centre tables",priceLabel:"Ask for current price"},
+{id:9,name:"Mattress",cat:"Bedding",price:null,icon:"🛌",image:"https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=82",desc:"Mattresses in different sizes and comfort options",priceLabel:"Ask for current price"},
+{id:10,name:"Temple",cat:"Home Decor",price:null,icon:"🛕",image:"https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=82",desc:"Decorative home temples in multiple designs",priceLabel:"Ask for current price"},
+{id:11,name:"Chairs & Tables",cat:"Office",price:null,icon:"🪑",image:"https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=82",desc:"Home, office and institutional seating",priceLabel:"Ask for current price"},
+{id:12,name:"Corner Sofa",cat:"Sofas",price:null,icon:"🛋️",image:"https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=82",desc:"L-shaped and corner sofa options",priceLabel:"Ask for current price"}
 ];
 let saved=JSON.parse(localStorage.getItem("bf_saved")||"[]"), compared=[], cart=JSON.parse(localStorage.getItem("bf_cart")||"{}");
 function money(n){return n==null?"Ask for current price":"₹"+n.toLocaleString("en-IN")}
 function render(){let q=document.getElementById("search").value.toLowerCase(),c=document.getElementById("category").value;
 let list=products.filter(p=>(!q||(p.name+" "+p.cat).toLowerCase().includes(q))&&(!c||p.cat===c));
-document.getElementById("products").innerHTML=list.map(p=>`<article class="card"><div class="product-art">${p.icon}</div><div class="card-body"><div class="tag">${tr(p.cat)}</div><h3>${tr(p.name)}</h3><div class="muted">${tr(p.desc)}</div><div class="price">${tr(p.priceLabel||money(p.price))}</div><div class="card-actions"><button onclick="addToCart(${p.id})">${tr("Add to cart")}</button><button onclick="toggleSaved(${p.id})" class="secondary">${saved.includes(p.id)?"♥ "+tr("Saved"):"♡ "+tr("Wishlist")}</button><button onclick="toggleCompare(${p.id})" class="secondary">${compared.includes(p.id)?"✓ Added":"⇄ "+tr("Compare")}</button></div></div></article>`).join("")||"<p>"+tr("No products found.")+"</p>";
+document.getElementById("products").innerHTML=list.map(p=>`<article class="card"><div class="product-art"><img loading="lazy" src="${p.image}" alt="${p.name}"></div><div class="card-body"><div class="tag">${tr(p.cat)}</div><h3>${tr(p.name)}</h3><div class="muted">${tr(p.desc)}</div><div class="price">${tr(p.priceLabel||money(p.price))}</div><div class="card-actions"><button onclick="addToCart(${p.id})">${tr("Add to cart")}</button><button onclick="toggleSaved(${p.id})" class="secondary">${saved.includes(p.id)?"♥ "+tr("Saved"):"♡ "+tr("Wishlist")}</button><button onclick="toggleCompare(${p.id})" class="secondary">${compared.includes(p.id)?"✓ Added":"⇄ "+tr("Compare")}</button></div></div></article>`).join("")||"<p>"+tr("No products found.")+"</p>";
 document.getElementById("savedCount").textContent=saved.length;document.getElementById("compareCount").textContent=compared.length;document.getElementById("cartCount").textContent=Object.values(cart).reduce((a,b)=>a+b,0);renderCart()}
 function addToCart(id){cart[id]=(cart[id]||0)+1;localStorage.setItem("bf_cart",JSON.stringify(cart));render()}
 function changeQty(id,delta){cart[id]=(cart[id]||0)+delta;if(cart[id]<=0)delete cart[id];localStorage.setItem("bf_cart",JSON.stringify(cart));render()}
