@@ -90,6 +90,90 @@ button,.btn{border-radius:9px}
 @media(max-width:760px){.hero{padding:54px 0}.hero-grid{min-height:300px}.products{grid-template-columns:repeat(2,minmax(0,1fr))}.category{min-height:125px}.section{padding:40px 0}.photo-gallery{grid-template-columns:1fr 1fr;grid-template-rows:150px 150px}.photo-gallery img:first-child{grid-row:auto;grid-column:span 2}.promo-strip{grid-template-columns:1fr}}
 @media(max-width:470px){.products{grid-template-columns:1fr 1fr}.product-art{height:155px}.card-body{padding:13px}.card-actions button{font-size:.72rem;padding:8px 9px}.hero h1{font-size:2.45rem}.category{min-height:110px}}
 
+
+/* Premium storefront refinement */
+:root{--green:#103b30;--gold:#c99a4a;--cream:#f8f7f3;--ink:#172720;--muted:#68766f;--line:#e9e5dc}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{font-family:Inter,"Noto Sans Devanagari",system-ui,sans-serif;letter-spacing:-.01em}
+header{background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-bottom:1px solid #e9e5dc}
+.nav{height:78px}
+.brand{display:flex;flex-direction:column;line-height:1.1;font-size:1.16rem;letter-spacing:.07em}
+.brand:before{content:"BF";display:inline-grid;place-items:center;position:absolute;margin-left:-43px;width:32px;height:32px;border-radius:10px;background:var(--green);color:#f4d79f;font-size:.8rem;letter-spacing:0}
+.brand small{margin-top:6px;font-size:.58rem;letter-spacing:.22em}
+nav{gap:25px;font-weight:650}
+nav a{transition:color .2s}
+nav a:hover{color:var(--gold)}
+.hero{position:relative;isolation:isolate;padding:94px 0 88px;min-height:540px;background-image:linear-gradient(90deg,rgba(8,34,27,.94) 0%,rgba(12,47,37,.80) 48%,rgba(12,47,37,.22) 100%),url('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=2000&q=90');background-position:center;background-size:cover}
+.hero:after{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:90px;background:linear-gradient(transparent,var(--cream))}
+.hero-grid{min-height:350px;display:flex;align-items:center}
+.hero-grid>div{max-width:690px}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:8px 13px;border:1px solid #ffffff45;border-radius:99px;background:#ffffff12;backdrop-filter:blur(6px)}
+.hero .eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:#e7bf72;box-shadow:0 0 0 4px #e7bf7225}
+h1{font-size:clamp(2.9rem,6vw,5.2rem);letter-spacing:-.055em;line-height:.99;margin:24px 0 20px}
+.hero p{font-size:1.12rem;line-height:1.75;max-width:570px;color:#e5eee9}
+.hero .btn{display:inline-flex;align-items:center;gap:14px;margin-top:14px;border-radius:99px;padding:16px 23px;background:#e1b96f!important;color:#15271f!important}
+.hero .btn:after{content:"→";font-size:1.2rem}
+.section{padding:68px 0}
+.section-head{margin-bottom:30px}
+h2{letter-spacing:-.035em;font-size:clamp(1.85rem,3.5vw,2.7rem)}
+.eyebrow{letter-spacing:.16em}
+.promo-strip{margin-top:-34px;position:relative;z-index:2;gap:0;background:white;border:1px solid #ece8df;border-radius:18px;box-shadow:0 16px 45px #17251f12;overflow:hidden}
+.promo{border:0;border-radius:0;padding:23px 25px;position:relative}
+.promo+.promo{border-left:1px solid #eee9df}
+.promo strong{font-size:1rem;margin-bottom:5px}
+.promo span{font-size:.86rem;line-height:1.4;display:block}
+.categories{gap:15px}
+.category{min-height:166px;justify-content:flex-end;padding:18px 14px 20px;font-size:1rem}
+.category:before{z-index:-1}
+.toolbar{padding:12px;background:white;border:1px solid #eeeae1;border-radius:16px}
+.toolbar input,.toolbar select{border-color:#ece8df;background:#fbfaf7}
+.products{gap:23px}
+.card{border-radius:19px;box-shadow:0 7px 26px #15271f0b}
+.product-art{height:240px}
+.card-body{padding:20px}
+.card h3{letter-spacing:-.025em}
+.price{color:var(--green)}
+.card-actions button{flex:1}
+.cartbar{padding:22px 24px;border-radius:18px;box-shadow:0 12px 30px #123f3222}
+.panel{padding:28px}
+.field input,.field textarea,.field select{border-color:#e7e3d9;background:#fcfbf8}
+.field input:focus,.field textarea:focus,.toolbar input:focus{outline:2px solid #c99a4a55;border-color:#b88b43}
+.photo-gallery{gap:14px;grid-template-rows:210px 210px}
+.photo-gallery img{border-radius:18px;transition:transform .3s}
+.photo-gallery img:hover{transform:scale(1.015)}
+.notice{border-radius:16px;line-height:1.7}
+footer{padding:50px 0 90px;background:linear-gradient(120deg,#102e25,#174b39)}
+.foot strong{letter-spacing:.1em}
+.mobile-dock{display:none}
+@media(max-width:760px){
+ .nav{height:68px}.brand{margin-left:42px}
+ .hero{padding:65px 0 78px;min-height:470px;background-position:58% center}
+ .hero-grid{min-height:300px}.hero p{font-size:1rem}
+ .promo-strip{margin-top:-30px;grid-template-columns:1fr}
+ .promo{padding:14px 18px;display:flex;align-items:center;gap:12px}
+ .promo+.promo{border-left:0;border-top:1px solid #eee9df}
+ .promo strong{min-width:145px;margin:0}
+ .categories{gap:10px}.category{min-height:135px}
+ .products{gap:12px}.product-art{height:175px}.card-body{padding:14px}
+ .section{padding:45px 0}.panel{padding:20px}
+ .photo-gallery{grid-template-rows:150px 150px;gap:9px}
+ .mobile-dock{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;z-index:20;bottom:0;left:0;right:0;padding:8px 7px calc(8px + env(safe-area-inset-bottom));background:#fffF;backdrop-filter:blur(16px);border-top:1px solid #e8e4da;box-shadow:0 -8px 24px #17251f12}
+ .mobile-dock a{display:grid;justify-items:center;gap:3px;font-size:.68rem;font-weight:750;color:#315246}
+ .mobile-dock b{font-size:1.18rem;line-height:1.2}
+}
+@media(max-width:470px){
+ .hero{min-height:440px;padding:54px 0 70px}
+ .hero h1{font-size:2.75rem}
+ .categories .category{min-height:112px;font-size:.9rem}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .product-art{height:145px}
+ .card h3{font-size:.98rem}
+ .card-actions{gap:5px}.card-actions button{font-size:.68rem;padding:8px 6px}
+ .photo-gallery{grid-template-rows:125px 125px}
+ .promo strong{min-width:125px;font-size:.88rem}
+ .promo span{font-size:.78rem}
+}
+
 </style>
 </head>
 <body>
@@ -98,6 +182,7 @@ button,.btn{border-radius:9px}
 <nav><a href="#shop">Shop</a><a href="#cart">My Cart</a><a href="#bulk">Bulk Orders</a><a href="#seller">Sell with us</a><a href="#about">About</a></nav>
 <div class="actions"><button class="lang-btn" id="langToggle" onclick="toggleLanguage()">हिन्दी</button><button class="secondary" onclick="showSaved()">♡ Saved <span id="savedCount">0</span></button><a class="btn" href="#cart">Cart <span id="cartCount">0</span></a></div>
 </div></header>
+<div class="mobile-dock"><a href="#shop"><b>⌕</b><span>Shop</span></a><a href="#cart"><b>▣</b><span>Cart</span></a><a href="#bulk"><b>▤</b><span>Bulk</span></a><a href="#about"><b>⌂</b><span>About</span></a></div>
 <section class="hero"><div class="wrap hero-grid">
 <div><div class="eyebrow">Made for your space</div><h1>Furniture that makes a house feel like home.</h1>
 <p>Explore thoughtfully selected furniture for homes, offices, schools and institutions. Retail, wholesale and custom furniture enquiries welcome.</p>
