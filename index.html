@@ -571,8 +571,8 @@ async function submitLeadForm(event,kind){
  if(isCallback){
   const name=document.getElementById('callbackName').value.trim();
   const phone=document.getElementById('callbackPhone').value.trim();
-  if(!/^[+0-9()\\s-]{7,15}$/.test(phone)){status.textContent='Please enter a valid contact number.';return}
-  payload={type:'Website callback request',name,phone,details:'Interest: '+document.getElementById('callbackInterest').value+'\\nPreferred time: '+(document.getElementById('callbackTime').value.trim()||'Not specified')};
+  if(!/^[+0-9()\s-]{7,15}$/.test(phone)){status.textContent='Please enter a valid contact number.';return}
+  payload={type:'Website callback request',name,phone,details:'Interest: '+document.getElementById('callbackInterest').value+'\nPreferred time: '+(document.getElementById('callbackTime').value.trim()||'Not specified')};
  }else{
   const name=document.getElementById('feedbackName').value.trim()||'Customer';
   const phone=document.getElementById('feedbackPhone').value.trim()||'Not provided';
