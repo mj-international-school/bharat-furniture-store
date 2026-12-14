@@ -396,29 +396,38 @@ function addToCart(id){cart[id]=(cart[id]||0)+1;localStorage.setItem("bf_cart",J
 function changeQty(id,delta){cart[id]=(cart[id]||0)+delta;if(cart[id]<=0)delete cart[id];localStorage.setItem("bf_cart",JSON.stringify(cart));render()}
 function clearCart(){cart={};localStorage.setItem("bf_cart","{}");render()}
 function renderCart(){let el=document.getElementById("cartItems");if(!el)return;let items=products.filter(p=>cart[p.id]);el.innerHTML=items.length?items.map(p=>`<div class="cart-row"><div><strong>${tr(p.name)}</strong><br><span class="muted">${tr(p.priceLabel)}</span></div><div class="qty"><button class="secondary" onclick="changeQty(${p.id},-1)">−</button><strong>${cart[p.id]}</strong><button onclick="changeQty(${p.id},1)">+</button></div></div>`).join(""):tr("Your cart is empty.")+" "+(currentLanguage==="hi"?"ऊपर दिए गए कैटलॉग से उत्पाद जोड़ें।":"Add products from the catalogue above.")}
-function sendOrder(){let items=products.filter(p=>cart[p.id]);if(!items.length){alert("Please add a product to your cart first.");return}let msg=["Bharat Furniture order enquiry",...items.map(p=>`${p.name} x ${cart[p.id]} — ${p.priceLabel}`),"","Please confirm availability, final price and delivery details."].join(String.fromCharCode(10));let url="https://wa.me/?text="+encodeURIComponent(msg);window.open(url,"_blank");document.getElementById("orderMsg").textContent="Your order enquiry has been prepared in WhatsApp. Please select the Bharat Furniture contact and send it."}
+async function sendOrder(){
+ const items=products.filter(p=>cart[p.id]);
+ if(!items.length){alert('Please add a product to your cart first.');return}
+ const details=['Cart order enquiry',...items.map(p=>p.name+' x '+cart[p.id]+' — '+p.priceLabel),'Please confirm availability, final price and delivery details.'].join('\n');
+ const status=document.getElementById('orderMsg');status.textContent='Sending your enquiry securely…';
+ try{await sendToPrivateWhatsApp({type:'Cart order',name:'Website customer',phone:'Not provided',details});status.textContent='Your order enquiry has been sent to Bharat Furniture. We will contact you shortly.'}
+ catch(e){status.textContent=e.message||'Enquiry could not be sent. Please call 82940 13555.'}
+}
 function toggleSaved(id){saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];localStorage.setItem("bf_saved",JSON.stringify(saved));render()}
 function toggleCompare(id){if(compared.includes(id))compared=compared.filter(x=>x!==id);else if(compared.length<3)compared.push(id);else alert("Compare up to 3 products.");render()}
 function filterCategory(c){document.getElementById("category").value=c;render()}
 function showSaved(){alert(saved.length?"Saved: "+products.filter(p=>saved.includes(p.id)).map(p=>p.name).join(", "):"Your wishlist is empty.")}
 function showCompare(){let panel=document.getElementById("comparePanel");panel.hidden=false;let items=products.filter(p=>compared.includes(p.id));panel.innerHTML="<h3>Product comparison</h3>"+(items.length?items.map(p=>`<p><strong>${p.name}</strong> — ${money(p.price)} — ${p.cat}</p>`).join(""):"<p>Select products using Compare to see them here.</p>")}
-function submitEnquiry(type){
-let bulk=type==="bulk";
-let data=bulk
- ?{name:document.getElementById("org").value.trim(),phone:document.getElementById("phone").value.trim(),details:document.getElementById("requirements").value.trim()}
- :{name:document.getElementById("sellerName").value.trim(),phone:document.getElementById("sellerPhone").value.trim(),details:document.getElementById("sellerProducts").value.trim()};
-if(!data.name||!data.phone){alert("Please enter your name and contact number.");return}
-let msg=`${bulk?"Bulk quotation":"Seller partnership"} enquiry
-Name: ${data.name}
-Phone: ${data.phone}
-Details: ${data.details}
-
-Please contact Bharat Furniture.`;
-let url="https://wa.me/?text="+encodeURIComponent(msg);
-let opened=window.open(url,"_blank","noopener");
-document.getElementById(bulk?"bulkMsg":"sellerMsg").textContent=opened
- ?"WhatsApp opened with your enquiry. Select the Bharat Furniture contact and tap Send."
- :"Your enquiry is ready. Allow pop-ups or open WhatsApp and share the prepared enquiry.";
+const WHATSAPP_ROUTER_URL='https://asia-south1-bharat-furniture-37d7a.cloudfunctions.net/sendEnquiryToWhatsApp';
+async function sendToPrivateWhatsApp(payload){
+ const response=await fetch(WHATSAPP_ROUTER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+ const result=await response.json().catch(()=>({}));
+ if(!response.ok||!result.ok)throw new Error(result.error||'Enquiry could not be sent. Please call 82940 13555.');
+ return result;
+}
+async function sendWebsiteEnquiry(type,details){
+ try{await sendToPrivateWhatsApp({type,name:'Website visitor',phone:'Not provided',details});alert('Your enquiry has been sent to Bharat Furniture. We will contact you shortly.')}
+ catch(e){alert(e.message||'Enquiry could not be sent. Please call 82940 13555.')}
+}
+async function submitEnquiry(type){
+ const bulk=type==='bulk';
+ const data=bulk?{name:document.getElementById('org').value.trim(),phone:document.getElementById('phone').value.trim(),details:document.getElementById('requirements').value.trim()}:{name:document.getElementById('sellerName').value.trim(),phone:document.getElementById('sellerPhone').value.trim(),details:document.getElementById('sellerProducts').value.trim()};
+ if(!data.name||!data.phone){alert('Please enter your name and contact number.');return}
+ if(!data.details){alert('Please enter your requirements.');return}
+ const status=document.getElementById(bulk?'bulkMsg':'sellerMsg');status.textContent='Sending your enquiry securely…';
+ try{await sendToPrivateWhatsApp({type:bulk?'Bulk quotation':'Seller partnership',...data});status.textContent='Your enquiry has been sent to Bharat Furniture. We will contact you shortly.'}
+ catch(e){status.textContent=e.message||'Enquiry could not be sent. Please call 82940 13555.'}
 }
 render();
 </script>
