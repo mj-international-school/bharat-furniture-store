@@ -373,7 +373,7 @@ footer{background:linear-gradient(110deg,#25264b,#344f8e 55%,#176e73)}
 <div class="business-ribbon"><div class="wrap"><span>MANUFACTURER <i>•</i> WHOLESALER <i>•</i> RETAILER</span><span lang="hi">निर्माता <i>•</i> थोक विक्रेता <i>•</i> खुदरा विक्रेता</span></div></div>
 <header><div class="wrap nav">
 <a class="brand" href="#" aria-label="Bharat Furniture, भारत फर्नीचर"><span class="brand-en">BHARAT FURNITURE</span><span class="brand-hi" lang="hi">भारत फर्नीचर</span><small class="brand-address brand-address-en">BARIYARPUR FOUR LANE CHOWK, SITAMARHI, BIHAR</small><small class="brand-address" lang="hi">बरियारपुर फोर लेन चौक, सीतामढ़ी, बिहार</small></a>
-<nav><a href="#shop">Shop</a><a href="#packages">Offers</a><a href="#cart">My Cart</a><a href="#bulk">Bulk Orders</a><a href="#customer-help">Contact</a><a href="#about">About</a></nav>
+<nav><a href="#shop">Shop</a><a href="#cart">My Cart</a><a href="#bulk">Bulk Orders</a><a href="#customer-help">Contact</a><a href="#about">About</a></nav>
 <div class="actions"><a class="top-phone" href="tel:+918294013555" aria-label="Call Bharat Furniture">☎ 82940 13555</a><button class="lang-btn" id="langToggle" onclick="toggleLanguage()">हिन्दी</button><button class="secondary" onclick="showSaved()">♡ Saved <span id="savedCount">0</span></button><a class="btn" href="#cart">Cart <span id="cartCount">0</span></a></div>
 </div></header>
 <div class="mobile-dock"><a href="#shop"><b>⌕</b><span>Shop</span></a><a href="#cart"><b>▣</b><span>Cart</span></a><a href="#bulk"><b>▤</b><span>Bulk</span></a><a href="#about"><b>⌂</b><span>About</span></a></div>
@@ -413,66 +413,6 @@ footer{background:linear-gradient(110deg,#25264b,#344f8e 55%,#176e73)}
 <button onclick="submitEnquiry('seller')">Prepare seller enquiry</button><p class="muted" id="sellerMsg" aria-live="polite"></p></div>
 </section>
 
-<style>
-.wedding-package{background:linear-gradient(135deg,#fff8ef,#fff 55%,#f7e8df);border:1px solid #ead6c2;border-radius:28px;overflow:hidden;box-shadow:0 18px 55px rgba(77,35,20,.10)}
-.wedding-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:0}
-.wedding-photo{min-height:430px;position:relative;background:#eee}
-.wedding-photo img{width:100%;height:100%;min-height:430px;object-fit:cover;display:block}
-.wedding-copy{padding:clamp(22px,4vw,42px)}
-.wedding-kicker{display:inline-block;background:#7c2633;color:#fff;padding:7px 13px;border-radius:99px;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-.wedding-copy h2{font-size:clamp(2rem,4vw,3.3rem);line-height:1.04;margin:15px 0 8px;color:#54202a}
-.wedding-price{font-size:clamp(2.5rem,5vw,4rem);font-weight:950;letter-spacing:-.06em;color:#9b6427;margin:12px 0}
-.wedding-items{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:22px 0;padding:0;list-style:none}
-.wedding-items li{font-size:.94rem;display:flex;gap:9px;align-items:flex-start;color:#342b27}
-.wedding-items li:before{content:"✓";font-weight:900;color:#a36a2e}
-.wedding-note{font-size:.85rem;color:#76675e;margin:0 0 18px}
-.wedding-cta{display:inline-flex;align-items:center;justify-content:center;background:#7c2633;color:#fff!important;padding:14px 22px;border-radius:12px;font-weight:800;text-decoration:none;box-shadow:0 8px 18px #7c263333}
-@media(max-width:760px){.wedding-grid{grid-template-columns:1fr}.wedding-photo,.wedding-photo img{min-height:260px;max-height:340px}.wedding-items{grid-template-columns:1fr 1fr;gap:10px}}
-@media(max-width:390px){.wedding-items{grid-template-columns:1fr}}
-</style>
-<section class="lead-section" id="packages">
-<div class="section-head"><div><div class="eyebrow" style="color:#a27a31">Special furniture collections</div><h2>Choose a package for your space</h2><p class="muted">Tell us what you need. We will share suitable designs, current prices and availability.</p></div></div>
-<div class="lead-grid">
-<article class="lead-card"><div class="lead-kicker">Bedroom collection</div><h3>Bedroom Furniture Package</h3><p>Beds, mattresses, dressing tables and storage options for a comfortable bedroom.</p><button onclick="sendWebsiteEnquiry('Bedroom package','Please share bedroom furniture package options, designs and current prices.')">Enquire on WhatsApp</button></article>
-<article class="lead-card"><div class="lead-kicker">Living room collection</div><h3>Living Room Package</h3><p>Sofa sets, corner sofas and centre tables in different styles and finishes.</p><button onclick="sendWebsiteEnquiry('Living room package','Please share living room furniture package options, designs and current prices.')">Enquire on WhatsApp</button></article>
-<article class="lead-card"><div class="lead-kicker">Dining collection</div><h3>Dining Furniture Package</h3><p>Four-seater and six-seater dining options for everyday family use and entertaining.</p><button onclick="sendWebsiteEnquiry('Dining package','Please share four-seater and six-seater dining package options and prices.')">Enquire on WhatsApp</button></article>
-<article class="lead-card"><div class="lead-kicker">Complete home</div><h3>Full Home Furniture</h3><p>Discuss furniture requirements for multiple rooms and request a combined quotation.</p><button onclick="sendWebsiteEnquiry('Full home furniture','I would like a quotation for furniture for multiple rooms in my home.')">Request a quotation</button></article>
-<article class="lead-card"><div class="lead-kicker">Business & institutions</div><h3>Office & Institutional</h3><p>Furniture requirements for offices, schools, hotels, hostels and other institutions.</p><button onclick="sendWebsiteEnquiry('Office and institutional furniture','Please contact me about office or institutional furniture options and a quotation.')">Get a bulk quote</button></article>
-<article class="lead-card"><div class="lead-kicker">Made to discuss</div><h3>Need something specific?</h3><p>Share your preferred furniture type, material, size and budget. Our team can guide you.</p><a class="btn secondary" href="#callback">Request a callback</a></article>
-</div></section>
-<section class="section" id="wedding-package">
-  <div class="wedding-package">
-    <div class="wedding-grid">
-      <div class="wedding-photo">
-        <img loading="lazy" src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1400&q=88" alt="Elegant furnished bedroom with a modern double bed">
-      </div>
-      <div class="wedding-copy">
-        <span class="wedding-kicker">Bharat Furniture • Special Offer</span>
-        <h2>Wedding Package</h2>
-        <p class="muted">A complete home-furnishing starter package for a new beginning.</p>
-        <div class="wedding-price">₹35,000</div>
-        <p><strong>Package includes:</strong></p>
-        <ul class="wedding-items">
-          <li>Double storage bed</li>
-          <li>Double bed mattress</li>
-          <li>Dressing table</li>
-          <li>Dining table</li>
-          <li>Chairs – 2</li>
-          <li>Centre table</li>
-          <li>Stool</li>
-          <li>Double bed bedsheet</li>
-          <li>Pillows – 2</li>
-          <li>Pillow covers – 2</li>
-          <li>Bucket</li>
-          <li>Mug</li>
-          <li>Footmat</li>
-        </ul>
-        <p class="wedding-note">Package price: ₹35,000. Product designs, finishes and availability are subject to confirmation at the store.</p>
-        <a class="wedding-cta" href="#" onclick="sendWebsiteEnquiry('Wedding Package','Interested in the Wedding Package priced at ₹35,000.');return false">Enquire on WhatsApp</a>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section class="business-start" id="start-furniture-business" aria-labelledby="business-start-title">
   <div class="business-start-inner">
