@@ -258,9 +258,17 @@ footer{padding:50px 0 90px;background:linear-gradient(120deg,#102e25,#174b39)}
 
 .top-phone{display:inline-flex;align-items:center;white-space:nowrap;color:var(--green);font-weight:900;font-size:.92rem;padding:9px 11px;border:1px solid #d9e2dc;border-radius:999px;background:#f7faf7}
 @media(max-width:470px){.top-phone{font-size:.78rem;padding:7px 8px}.actions{gap:4px}.actions .lang-btn{font-size:.76rem;padding:7px 7px}}
+
+.business-ribbon{background:linear-gradient(90deg,#102f27,#1b5942);color:#fff;text-align:center;padding:11px 0;border-bottom:3px solid #d9ad5e}
+.business-ribbon .wrap{display:flex;justify-content:center;align-items:center;gap:24px;flex-wrap:wrap}
+.business-ribbon span{font-size:clamp(.86rem,1.7vw,1.12rem);font-weight:950;letter-spacing:.075em;line-height:1.35;text-shadow:0 1px 2px #0003}
+.business-ribbon span[lang="hi"]{font-family:"Noto Sans Devanagari",system-ui,sans-serif;letter-spacing:0;font-size:clamp(.95rem,1.8vw,1.18rem)}
+.business-ribbon i{color:#edc779;font-style:normal;padding:0 5px}
+@media(max-width:520px){.business-ribbon{padding:9px 0}.business-ribbon .wrap{gap:3px;flex-direction:column}.business-ribbon span{font-size:.82rem;letter-spacing:.045em}.business-ribbon span[lang="hi"]{font-size:.94rem}}
 </style>
 </head>
 <body>
+<div class="business-ribbon"><div class="wrap"><span>MANUFACTURER <i>•</i> WHOLESALER <i>•</i> RETAILER</span><span lang="hi">निर्माता <i>•</i> थोक विक्रेता <i>•</i> खुदरा विक्रेता</span></div></div>
 <header><div class="wrap nav">
 <a class="brand" href="#" aria-label="Bharat Furniture, भारत फर्नीचर"><span class="brand-en">BHARAT FURNITURE</span><span class="brand-hi" lang="hi">भारत फर्नीचर</span><small class="brand-address brand-address-en">BARIYARPUR FOUR LANE CHOWK, SITAMARHI, BIHAR</small><small class="brand-address" lang="hi">बरियारपुर फोर लेन चौक, सीतामढ़ी, बिहार</small></a>
 <nav><a href="#shop">Shop</a><a href="#start-furniture-business">Start a Store</a><a href="#cart">My Cart</a><a href="#bulk">Bulk Orders</a><a href="#seller">Sell with us</a><a href="#about">About</a></nav>
